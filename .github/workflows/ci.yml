@@ -1,0 +1,16 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  security-events: write
+
+jobs:
+  golden-path:
+    uses: obranies/nordhain-platform-workflows/.github/workflows/build-and-scan.yml@v1

@@ -1,0 +1,15 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+  attestations: write
+
+jobs:
+  attested-release:
+    uses: obranies/nordhain-platform-workflows/.github/workflows/release-attested.yml@v1
