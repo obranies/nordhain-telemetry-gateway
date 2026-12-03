@@ -1,4 +1,4 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 
 from app.db import connect
 
@@ -16,6 +16,16 @@ def create_app(db_path=":memory:"):
         rows = app.config["DB"].execute(
             "SELECT serial, product_line, firmware FROM devices ORDER BY serial"
         ).fetchall()
+        return jsonify([dict(r) for r in rows])
+
+    @app.get("/devices/search")
+    def search_devices():
+        product_line = request.args.get("product_line", "")
+        query = (
+            "SELECT serial, product_line, firmware FROM devices "
+            f"WHERE product_line = '{product_line}' ORDER BY serial"
+        )
+        rows = app.config["DB"].execute(query).fetchall()
         return jsonify([dict(r) for r in rows])
 
     return app
