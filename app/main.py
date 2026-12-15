@@ -22,11 +22,11 @@ def create_app(db_path=":memory:"):
     @app.get("/devices/search")
     def search_devices():
         product_line = request.args.get("product_line", "")
-        query = (
+        rows = db.execute(
             "SELECT serial, product_line, firmware FROM devices "
-            f"WHERE product_line = '{product_line}' ORDER BY serial"
-        )
-        rows = db.execute(query).fetchall()
+            "WHERE product_line = ? ORDER BY serial",
+            (product_line,),
+        ).fetchall()
         return jsonify([dict(r) for r in rows])
 
     return app
